@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive App: Your Story, Your Choice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic and Welcoming (#0abab5 and #E07A5F) -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #3D405B;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #0abab5;
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #DDDDDD; /* Light gray for the table header */
+            color: #3D405B;
+            font-weight: bold;
+        }
+        td {
+            background-color: #ffffff;
+        }
+        .prompt-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        .prompt-list li {
+            background-color: #f9f9f9;
+            border-left: 4px solid #0abab5; /* Main color */
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#3D405B] mb-4">Your Story, Your Choice</h1>
+            <p class="text-xl text-[#E07A5F] font-medium">From Victim to Hero/Heroine</p>
+        </header>
+
+        <section id="intro" class="mb-20">
+            <div class="card max-w-2xl mx-auto text-center p-8 bg-white border-t-8 border-[#E07A5F] mb-12">
+                <h3 class="text-2xl font-bold mb-4 text-[#E07A5F]">Attention! This is a commitment exercise.</h3>
+                <p class="text-lg text-gray-700 mb-4">
+                    This self-inquiry process will take you approximately <strong>20 minutes</strong> of total concentration.
+                </p>
+                <p class="text-xl font-bold text-[#3D405B]">
+                    If you don't have this time for yourself, to connect and write with honesty, don't do it now.
+                </p>
+                <p class="text-xl font-bold text-[#0abab5] mt-4">
+                    <span class="text-2xl">DO IT NOW</span> if you are 100% committed to your transformation.
+                </p>
+            </div>
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4">The Power of Your Inner Narrative</h2>
+                <p class="text-lg text-gray-700">
+                    <strong>Have you ever felt trapped in a situation, blaming external circumstances, with the feeling that things just "happen" to you?</strong> For example, "(I didn't exercise again, laziness always wins)" or "(I can't save money because everything is too expensive - without considering my unnecessary purchases-)". This is what we call the victim mindset, a series of thought patterns that prevent you from taking control. This exercise is designed to help you take charge of your emotional well-being by observing your perspective and transforming your internal dialogue. It's based on the premise that <strong>you always have the power to choose</strong> your role. You can consciously choose to stay in the victim role or take on your hero/heroine role.
+                </p>
+            </div>
+        </section>
+
+        <section id="ciencia-cambio" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">The Science Behind the Change</h2>
+                <p class="text-lg text-gray-700">
+                    Personal transformation is not just an act of will; it's a neurobiological process. Through <strong>neuroplasticity</strong>, your brain has the ability to form and reorganize neural connections. Every time you change your internal narrative, you are strengthening a new neural pathway.
+                </p>
+                <p class="text-lg text-gray-700 mt-4">
+                    There are several tools to achieve this, and one of the most powerful is through self-guided <strong>writing and reflection exercises</strong> (like this practice). By putting your thoughts on paper or writing them down as in this exercise, you activate new neural pathways, allowing your mind to see and process information in a different way. This constant practice is the fuel that generates real and lasting change in your brain.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="card text-center">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-2xl font-bold">Conscious Level</h3>
+                    <p class="mt-2 text-gray-600">By writing your stories, you observe them with distance, which allows you to choose a different narrative instead of reacting on autopilot.</p>
+                </div>
+                <div class="card text-center">
+                     <div class="text-4xl mb-4">⚡️</div>
+                    <h3 class="text-2xl font-bold">Subconscious Level</h3>
+                    <p class="mt-2 text-gray-600">Every time you tell yourself a new story or recreate your narrative, you strengthen a new neural circuit. Over time, this becomes your default path.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="exercise" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">The Core Exercise: Rewriting Your Story ✨</h2>
+                <p class="text-lg text-gray-700">
+                    The heart of the exercise is an exercise in power. To begin, we will identify the victim mindset with this brief summary. By contrasting this version of yourself with that of the "hero/heroine," you activate your power to choose the perspective that creates your reality.
+                </p>
+            </div>
+            
+            <!-- New section to identify the victim mindset -->
+            <div class="card max-w-4xl mx-auto mb-12 border-t-8 border-[#0abab5] p-8">
+                <h3 class="text-2xl font-bold mb-4 text-[#E07A5F]">How to Know if You are Acting as a Victim?</h3>
+                <p class="text-lg text-gray-700 mb-4">There are several key signs that help you identify if you are adopting this thought pattern:</p>
+                <ul class="list-disc list-inside text-left space-y-4 text-gray-700">
+                    <li>
+                        <strong>The language you use:</strong> Pay attention to your words. If you frequently use phrases like "I can't," "Bad things always happen to me," or "It's not my fault, it was because of others," you are reflecting a sense of helplessness and avoiding personal responsibility.
+                    </li>
+                    <li>
+                        <strong>The blame is always outside:</strong> The strongest characteristic of the victim mindset is the tendency to blame external factors. This can include blaming your boss for not promoting you, the weather for your failed plans, or your partner for your feelings.
+                    </li>
+                </ul>
+            </div>
+            <!-- End of the new section -->
+            
+            <div class="table-container max-w-4xl mx-auto mb-12">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Victim Mindset</th>
+                            <th>Hero/Heroine Mindset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Focus:</strong> The problem, blame.</td>
+                            <td><strong>Focus:</strong> The solution, responsibility.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Power:</strong> External. "They did it to me," "the situation didn't let me."</td>
+                            <td><strong>Power:</strong> Internal. "I decide how to respond," "what can I do about it."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Result:</strong> Frustration, stagnation.</td>
+                            <td><strong>Result:</strong> Empowerment, action.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <div class="card border-t-4 border-gray-300">
+                    <h3 class="text-2xl font-bold text-center mb-4">Step 1: The Victim Story <span class="text-4xl align-middle">😩</span></h3>
+                    <p class="text-center text-gray-700 mb-4">Connect with a recent situation that caused you frustration. Now, <strong>reflect and use these questions</strong> assuming that circumstances are to blame. Allow yourself to feel that emotion.</p>
+                    <div class="flex flex-col items-center text-center">
+                        <textarea id="victimStory" class="w-full h-48 p-4 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-300" placeholder="Write your story from the victim's perspective..."></textarea>
+                        <ul class="prompt-list w-full mt-4">
+                            <li><strong>Reflect:</strong> Who are you blaming for your current life situation?</li>
+                            <li><strong>Reflect:</strong> What benefits does being a victim have for you?</li>
+                            <li><strong>Reflect:</strong> What would happen if you stopped blaming others?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card border-t-4 border-[#0abab5]">
+                    <h3 class="text-2xl font-bold text-center mb-4">Step 2: The Hero/Heroine Story <span class="text-4xl align-middle">🦸</span></h3>
+                    <p class="text-center text-gray-700 mb-4">Now, with a deep breath, go back to that same situation. <strong>Reflect and use these questions</strong> from the perspective of a hero/heroine who has full control of their narrative. What decisions do you make to improve your future?</p>
+                    <div class="flex flex-col items-center text-center">
+                        <textarea id="heroStory" class="w-full h-48 p-4 border border-[#0abab5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0abab5]" placeholder="Now, rewrite the same story from the hero/heroine's perspective..."></textarea>
+                        <ul class="prompt-list w-full mt-4">
+                            <li><strong>Reflect:</strong> What would happen if you stopped suffering and decided to do it differently?</li>
+                            <li><strong>Reflect:</strong> What does it mean for you to take responsibility in this situation?</li>
+                            <li><strong>Reflect:</strong> How would you start? What resources of yours can you use? (Examples: audacity, awareness, discipline, patience, resilience)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-12 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-4">My Personal Summary: From Victim to Hero</h3>
+                <p class="text-center text-gray-700 mb-4">
+                    Based on your previous reflections, fill in these findings about the situation you rewrote, i.e., what behaviors you had when you acted as a victim and what you discovered you can transform as a hero.
+                </p>
+                <div class="table-container">
+                    <table class="mt-4">
+                        <thead>
+                            <tr>
+                                <th class="w-1/2">Findings in the Victim Role</th>
+                                <th class="w-1/2">My Definition of a Hero/Heroine</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><textarea class="w-full h-24 p-2 border border-gray-300 rounded-lg text-sm" placeholder="Behavior 1..."></textarea></td>
+                                <td><textarea class="w-full h-24 p-2 border border-[#0abab5] rounded-lg text-sm" placeholder="Behavior 1..."></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><textarea class="w-full h-24 p-2 border border-gray-300 rounded-lg text-sm" placeholder="Behavior 2..."></textarea></td>
+                                <td><textarea class="w-full h-24 p-2 border border-[#0abab5] rounded-lg text-sm" placeholder="Behavior 2..."></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><textarea class="w-full h-24 p-2 border border-gray-300 rounded-lg text-sm" placeholder="Behavior 3..."></textarea></td>
+                                <td><textarea class="w-full h-24 p-2 border border-[#0abab5] rounded-lg text-sm" placeholder="Behavior 3..."></textarea></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="key-actions" class="text-center mb-20">
+            <div class="max-w-3xl mx-auto card bg-white border-t-8 border-[#E07A5F] p-8">
+                <h2 class="text-3xl font-bold mb-4 text-[#E07A5F]">Key Actions</h2>
+                <ul class="list-disc list-inside text-left space-y-2 text-lg text-gray-700 max-w-xl mx-auto">
+                    <li>Observe other situations where you acted as a victim and rewrite them from the hero/heroine's perspective.</li>
+                    <li>Practice self-observation throughout the week, without judging yourself. You have already taken a big step!</li>
+                    <li>You can return to this exercise when you identify a situation where you are not being responsible or that makes you feel bad about your own behavior.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="commitment" class="text-center mb-20">
+             <div class="max-w-3xl mx-auto card bg-[#3D405B] text-white">
+                <h2 class="text-3xl font-bold mb-4 text-[#0abab5]">Your Next Step: The Commitment</h2>
+                <p class="text-lg mb-6">
+                    Choose a small action for the next 24 hours that reflects your new mindset. <strong>Write a letter to your future self!</strong> Describe the situation you rewrote, the hero you chose to be, and the change you are committed to making.
+                </p>
+                <div class="flex justify-center mb-6 text-5xl">💌</div>
+                <textarea id="futureSelfLetter" class="w-full h-48 p-4 border border-gray-300 rounded-lg text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#0abab5]" placeholder="Dear future me, today I chose..."></textarea>
+            </div>
+        </section>
+
+        <section id="cta" class="text-center">
+            <div class="max-w-3xl mx-auto card bg-white">
+                <h2 class="text-3xl font-bold mb-4 text-[#E07A5F]">Take Your Transformation to the Next Level!</h2>
+                <p class="text-lg mb-6">
+                    If you liked this exercise, you can continue to deepen the path of self-transformation with these additional tools.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://example.com/pdf-link" target="_blank" class="bg-[#0abab5] text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-[#E07A5F] transition-colors duration-300">
+                        Get the PDF with Exercises
+                    </a>
+                    <a href="https://example.com/curso-link" target="_blank" class="bg-[#E07A5F] text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-[#0abab5] transition-colors duration-300">
+                        Get the Complete Course
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500 mt-4">*(Links are for example only.)</p>
+            </div>
+        </section>
+    </main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Get all the textarea elements we need to save
+        const textareasToSave = document.querySelectorAll('textarea');
+        const summaryTextareas = document.querySelectorAll('#exercise table textarea');
+
+        // Function to load data from localStorage
+        function loadData() {
+            // Load victim story
+            const victimStory = localStorage.getItem('victimStory');
+            if (victimStory) {
+                document.getElementById('victimStory').value = victimStory;
+            }
+
+            // Load hero story
+            const heroStory = localStorage.getItem('heroStory');
+            if (heroStory) {
+                document.getElementById('heroStory').value = heroStory;
+            }
+
+            // Load the letter to the future self
+            const futureSelfLetter = localStorage.getItem('futureSelfLetter');
+            if (futureSelfLetter) {
+                document.getElementById('futureSelfLetter').value = futureSelfLetter;
+            }
+
+            // Load the personal summary data (table)
+            const summaryData = JSON.parse(localStorage.getItem('summaryData'));
+            if (summaryData) {
+                summaryTextareas.forEach((textarea, index) => {
+                    if (summaryData[index]) {
+                        textarea.value = summaryData[index];
+                    }
+                });
+            }
+        }
+
+        // Function to save all data to localStorage
+        function saveData() {
+            // Save victim story
+            localStorage.setItem('victimStory', document.getElementById('victimStory').value);
+
+            // Save hero story
+            localStorage.setItem('heroStory', document.getElementById('heroStory').value);
+
+            // Save the letter to the future self
+            localStorage.setItem('futureSelfLetter', document.getElementById('futureSelfLetter').value);
+
+            // Save the personal summary data (table)
+            const summaryData = [];
+            summaryTextareas.forEach(textarea => {
+                summaryData.push(textarea.value);
+            });
+            localStorage.setItem('summaryData', JSON.stringify(summaryData));
+        }
+
+        // Add event listeners to save data every time a textarea is changed
+        textareasToSave.forEach(textarea => {
+            textarea.addEventListener('input', saveData);
+        });
+
+        // Load data on page load
+        loadData();
+    });
+</script>
+</body>
+</html>
